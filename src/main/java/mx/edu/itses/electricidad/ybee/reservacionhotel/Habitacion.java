@@ -10,34 +10,30 @@ public class Habitacion {
     private String fechaEntrada;
     private String fechaSalida;
 
-    // This constructor is used when initially adding a new room to the hotel's inventory.
     public Habitacion(int numeroHabitacion, String tipoHabitacion, double precioPorNoche) {
         this.numeroHabitacion = numeroHabitacion;
         this.tipoHabitacion = tipoHabitacion;
         this.precioPorNoche = precioPorNoche;
-        this.disponible = true; // A new room is always available by default.
+        this.disponible = true; 
         this.nombreHuesped = null;
         this.fechaEntrada = null;
         this.fechaSalida = null;
     }
 
-    // Method to reserve the room.
     public void reservar(String nombreHuesped, String fechaEntrada, String fechaSalida) {
         this.nombreHuesped = nombreHuesped;
         this.fechaEntrada = fechaEntrada;
         this.fechaSalida = fechaSalida;
-        this.disponible = false; // The room is no longer available.
+        this.disponible = false; 
     }
 
-    // Method to cancel the reservation, making the room available again.
     public void cancelarReserva() {
         this.nombreHuesped = null;
         this.fechaEntrada = null;
         this.fechaSalida = null;
-        this.disponible = true; // The room is now available.
+        this.disponible = true; 
     }
 
-    // --- Getter Methods ---
 
     public int getNumeroHabitacion() {
         return numeroHabitacion;
@@ -67,9 +63,6 @@ public class Habitacion {
         return fechaSalida;
     }
     
-    // --- Setter Methods ---
-    // Note: Setters are included for flexibility, but consider if they should be
-    // part of the public interface for a real-world application.
 
     public void setNumeroHabitacion(int numeroHabitacion) {
         this.numeroHabitacion = numeroHabitacion;
@@ -83,10 +76,6 @@ public class Habitacion {
         this.precioPorNoche = precioPorNoche;
     }
 
-    // This setter is removed to enforce logic through the reservar and cancelarReserva methods.
-    // public void setDisponible(boolean disponible) {
-    //     this.disponible = disponible;
-    // }
 
     public void setNombreHuesped(String nombreHuesped) {
         this.nombreHuesped = nombreHuesped;
